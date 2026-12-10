@@ -96,3 +96,16 @@
     t.children[1].textContent = open ? '–' : '+';
   });
 })();
+
+// Video ads: press play for sound, one at a time
+(function () {
+  var all = document.querySelectorAll('.vad');
+  all.forEach(function (card) {
+    var v = card.querySelector('video');
+    card.querySelector('.vad-play').addEventListener('click', function () { v.controls = true; card.classList.add('is-on'); v.play(); v.focus(); });
+    v.addEventListener('play', function () { all.forEach(function (c) { if (c !== card) c.querySelector('video').pause(); }); });
+    v.addEventListener('ended', function () { v.controls = false; card.classList.remove('is-on'); v.load(); });
+  });
+  // Stop a video that a filter has just hidden
+  document.querySelectorAll('[data-filter]').forEach(function (b) { b.addEventListener('click', function () { all.forEach(function (c) { if (!c.offsetParent) c.querySelector('video').pause(); }); }); });
+})();
