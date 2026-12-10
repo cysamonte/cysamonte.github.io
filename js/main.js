@@ -109,3 +109,15 @@
   // Stop a video that a filter has just hidden
   document.querySelectorAll('[data-filter]').forEach(function (b) { b.addEventListener('click', function () { all.forEach(function (c) { if (!c.offsetParent) c.querySelector('video').pause(); }); }); });
 })();
+
+// Fixed Contact me: hide it while another Contact me (or the page end) is on screen
+(function () {
+  var bar = document.querySelector('.fixed-cta');
+  if (!bar || !window.IntersectionObserver) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+    bar.classList.toggle('is-hidden', seen.size > 0);
+  }, { rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('main .btn[href="contact.html"], .cta-block, .footer').forEach(function (el) { io.observe(el); });
+})();

@@ -140,7 +140,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .menu-close::after { transform: rotate(-45deg); }
 .menu-links a { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(244, 241, 243, .1); font-size: 40px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
 .menu-links a .arw { font-size: 22px; font-weight: 500; color: var(--grey); letter-spacing: 0; }
-.menu-links a .c-pink { letter-spacing: 0; }
+.menu-links a .c-pink { letter-spacing: 0; margin-right: auto; }
 .menu-bottom { display: grid; gap: 16px; margin-top: 40px; }
 .menu-bottom .btn { justify-content: center; }
 .menu-contact { display: grid; gap: 8px; font-size: 15px; font-weight: 500; }

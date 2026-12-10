@@ -158,3 +158,21 @@
 @media (max-width: 899px) { .vsec { padding-top: 40px; padding-bottom: 24px; } }
 
 .btn-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* Fixed Contact me (phones and tablets) */
+.fixed-cta { display: none; }
+@media (max-width: 899px) {
+  .fixed-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 44px 20px calc(20px + env(safe-area-inset-bottom)); pointer-events: none;
+    background: linear-gradient(to top, #1d1d1d 0%, rgba(29, 29, 29, .92) 38%, rgba(29, 29, 29, 0) 100%);
+    transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s;
+  }
+  .fixed-cta .btn { display: flex; justify-content: center; max-width: 480px; margin: 0 auto; pointer-events: auto; }
+  .fixed-cta.is-hidden { opacity: 0; transform: translateY(24px); visibility: hidden; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s; }
+  .fixed-cta.is-hidden .btn { pointer-events: none; }
+  body:has(.fixed-cta) .nav .nav-actions .btn--sm { display: none; }
+  html:has(.fixed-cta) { scroll-padding-bottom: 120px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .fixed-cta, .fixed-cta.is-hidden { transition: none; } }
+@media print { .fixed-cta { display: none; } }
