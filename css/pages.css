@@ -156,3 +156,5 @@
 .vmore { margin-top: 32px; }
 @media (max-width: 899px) { .vgrid--5, .vgrid--4 { grid-template-columns: 1fr 1fr; gap: 20px 10px; } .vad-play span { width: 48px; height: 48px; } .vad--45:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 899px) { .vsec { padding-top: 40px; padding-bottom: 24px; } }
+
+.btn-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
