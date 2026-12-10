@@ -105,6 +105,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav { position: relative; z-index: 20; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
 .wordmark { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.wordmark sup { display: inline-block; margin-left: .1em; font-size: .55em; line-height: 0; vertical-align: baseline; position: relative; top: -.72em; letter-spacing: 0; }
 .nav-links { display: flex; gap: 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; }
 .nav-links a {
   padding: 9px 17px; border: 1px solid transparent; border-radius: 999px;
