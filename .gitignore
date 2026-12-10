@@ -1,0 +1,5 @@
+.build/
+.claude/
+.devserver.js
+.receiver.html
+*.zip
